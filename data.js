@@ -290,14 +290,14 @@ export const CONTENT = {
         ],
       },
       {
-        title: "融合知识图谱的航运信息多路召回问答与后训练系统（Graph-RAG & RLVR）",
+        title: "融合知识图谱的航运信息多路召回问答与后训练系统（Graph-RAG）",
         period: "2026.06 – 2026.12",
         category: "agent",
         role: "研究生阶段项目 · 多路召回架构 / 模型后训练（SFT + GRPO）",
         award: "研究生阶段工程项目 · 开源代码与全量实测闭环",
         repoUrl: "https://github.com/w13579xw/shipping-info-system",
         description:
-          "基于 Django 构建轻量化零泄漏 Graph-RAG 系统：整合 3,322 条港口知识图谱（5.79ms 100% 命中）、320 篇航运新闻与 69 篇维基海事百科（1,500 切片，BAAI/bge-m3 向量库），实现图谱 + BM25 + 向量并行召回、RRF 融合与 BGE-Reranker 精排（Recall@5 达 100%），并配 Pydantic 校验自修复。在单卡 RTX 3090 上基于 MS-SWIFT 对 Qwen2.5-1.5B 执行零泄漏 LoRA SFT 与多维规则奖励 GRPO（RLVR），在 66 条常规盲测集从 48.8% 提升至 100.0%，60 条高难度对抗压测集达 75.0%（防引用注入 93.3%、强干扰拒答 93.3%）。",
+          "基于 Django 构建轻量化 Graph-RAG 系统：整合 3,322 条港口知识图谱（5.79ms 100% 命中）、320 篇航运新闻与 69 篇维基海事百科（1,500 切片，BAAI/bge-m3 向量库），实现图谱 + BM25 + 向量并行召回、RRF 融合与 BGE-Reranker 精排（Recall@5 达 100%），并配 Pydantic 校验自修复。在单卡 RTX 3090 上基于 MS-SWIFT 对 Qwen2.5-1.5B 执行分组隔离 LoRA SFT 与多维规则奖励 GRPO，在 66 条常规盲测集从 48.8% 提升至 100.0%，60 条高难度对抗压测集达 75.0%（防引用注入 93.3%、强干扰拒答 93.3%）。",
         metrics: ["常规盲测 48.8%→100%", "对抗压测 0%→75.0%", "防注入 93.3% / 强拒答 93.3%"],
         tags: [
           "Python",
@@ -308,7 +308,7 @@ export const CONTENT = {
           "Pydantic Schema",
           "MS-SWIFT",
           "LoRA SFT",
-          "GRPO (RLVR)",
+          "GRPO",
         ],
       },
       {
@@ -380,7 +380,7 @@ export const CONTENT = {
           "Prompt Engineering",
           "Function Calling / MCP",
           "RAG / Graph-RAG",
-          "LLM 后训练（LoRA SFT / GRPO RLVR）",
+          "LLM 后训练（LoRA SFT / GRPO）",
           "OCR / 文档解析流水线",
           "Transformer / Diffusion",
           "VLM / VLA 多模态大模型",
@@ -406,7 +406,6 @@ export const CONTENT = {
         items: [
           "Python (PyTorch / Pandas / NumPy)",
           "Django / Flask / OpenCV",
-          "Java (Spring Boot / MyBatis)",
           "MySQL 索引与慢查询调优",
           "Redis / RabbitMQ",
           "Neo4j (Cypher)",
@@ -469,7 +468,7 @@ export const CONTENT = {
       {
         name: "shipping-info-system",
         url: "https://github.com/w13579xw/shipping-info-system",
-        desc: "航运知识图谱与多路召回 RAG 问答系统：3,322 港口图谱 + BM25/BGE-M3 + MS-SWIFT LoRA SFT & GRPO (RLVR) 后训练闭环。",
+        desc: "航运知识图谱与多路召回 RAG 问答系统：3,322 港口图谱 + BM25/BGE-M3 + MS-SWIFT LoRA SFT & GRPO 后训练闭环。",
         tags: ["Django", "Graph-RAG", "BGE-M3", "MS-SWIFT", "GRPO"],
       },
       {
@@ -818,14 +817,14 @@ export const CONTENT = {
         ],
       },
       {
-        title: "Knowledge-Graph Multi-Recall Maritime Q&A & Post-Training System (Graph-RAG & RLVR)",
+        title: "Knowledge-Graph Multi-Recall Maritime Q&A & Post-Training System (Graph-RAG)",
         period: "2026.06 – 2026.12",
         category: "agent",
         role: "Graduate Project · Multi-Recall RAG & LLM Post-Training (SFT + GRPO)",
         award: "Graduate Engineering Project · Open-Source & Benchmarked",
         repoUrl: "https://github.com/w13579xw/shipping-info-system",
         description:
-          "Built a lightweight Django multi-recall Graph-RAG system combining a 3,322-record port KG (100% hit at 5.79ms), 320 shipping news articles, and 69 Wikipedia maritime entries (1,500 chunks with BAAI/bge-m3 vectors), featuring parallel KG + BM25 + Vector retrieval, RRF fusion, BGE-Reranker (100% Recall@5), and Pydantic schema self-repair. On a single RTX 3090 via MS-SWIFT, fine-tuned Qwen2.5-1.5B with leakage-free LoRA SFT and deterministic RLVR GRPO rewards, lifting N=66 blind-test compliance from 48.8% to 100.0% and reaching 75.0% on an N=60 adversarial stress test (93.3% anti-injection, 93.3% hard distractor refusal).",
+          "Built a lightweight Django multi-recall Graph-RAG system combining a 3,322-record port KG (100% hit at 5.79ms), 320 shipping news articles, and 69 Wikipedia maritime entries (1,500 chunks with BAAI/bge-m3 vectors), featuring parallel KG + BM25 + Vector retrieval, RRF fusion, BGE-Reranker (100% Recall@5), and Pydantic schema self-repair. On a single RTX 3090 via MS-SWIFT, fine-tuned Qwen2.5-1.5B with group-split LoRA SFT and deterministic rule-reward GRPO, lifting N=66 blind-test compliance from 48.8% to 100.0% and reaching 75.0% on an N=60 adversarial stress test (93.3% anti-injection, 93.3% hard distractor refusal).",
         metrics: ["Blind Test 48.8%→100%", "Adversarial 0%→75.0%", "Anti-Trap 93.3% / Refusal 93.3%"],
         tags: [
           "Python",
@@ -836,7 +835,7 @@ export const CONTENT = {
           "Pydantic Schema",
           "MS-SWIFT",
           "LoRA SFT",
-          "GRPO (RLVR)",
+          "GRPO",
         ],
       },
       {
@@ -934,7 +933,6 @@ export const CONTENT = {
         items: [
           "Python (PyTorch / Pandas / NumPy)",
           "Django / Flask / OpenCV",
-          "Java (Spring Boot / MyBatis)",
           "MySQL Optimization",
           "Redis / RabbitMQ",
           "Neo4j (Cypher)",
@@ -997,7 +995,7 @@ export const CONTENT = {
       {
         name: "shipping-info-system",
         url: "https://github.com/w13579xw/shipping-info-system",
-        desc: "Maritime Graph-RAG & multi-recall Q&A system with 3,322 port KG, BM25/BGE-M3, and MS-SWIFT LoRA SFT + GRPO (RLVR) post-training.",
+        desc: "Maritime Graph-RAG & multi-recall Q&A system with 3,322 port KG, BM25/BGE-M3, and MS-SWIFT LoRA SFT + GRPO post-training.",
         tags: ["Django", "Graph-RAG", "BGE-M3", "MS-SWIFT", "GRPO"],
       },
       {
