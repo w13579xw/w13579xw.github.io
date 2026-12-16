@@ -297,8 +297,43 @@ export const CONTENT = {
         award: "研究生阶段工程项目 · 开源代码与全量实测闭环",
         repoUrl: "https://github.com/w13579xw/shipping-info-system",
         description:
-          "基于 Django 构建轻量化 Graph-RAG 系统：整合 3,322 条港口知识图谱（5.79ms 100% 命中）、320 篇航运新闻与 69 篇维基海事百科（1,500 切片，BAAI/bge-m3 向量库），实现图谱 + BM25 + 向量并行召回、RRF 融合与 BGE-Reranker 精排（Recall@5 达 100%），并配 Pydantic 校验自修复。在单卡 RTX 3090 上基于 MS-SWIFT 对 Qwen2.5-1.5B 执行分组隔离 LoRA SFT 与多维规则奖励 GRPO，在 66 条常规盲测集从 48.8% 提升至 100.0%，60 条高难度对抗压测集达 75.0%（防引用注入 93.3%、强干扰拒答 93.3%）。",
-        metrics: ["常规盲测 48.8%→100%", "对抗压测 0%→75.0%", "防注入 93.3% / 强拒答 93.3%"],
+          "基于 Django 构建轻量化 Graph-RAG 系统：整合 3,322 条港口知识图谱（5.79ms 100% 命中）、320 篇航运新闻与 69 篇维基海事百科（1,500 切片，BAAI/bge-m3 向量库），实现图谱 + BM25 + 向量并行召回、RRF 融合与 BGE-Reranker 精排（Recall@5 达 100%），并配 Pydantic 校验自修复。在单卡 RTX 3090 上基于 MS-SWIFT 完成分组隔离 SFT 与 5 维规则奖励 GRPO 演进：先以 Qwen2.5-1.5B 将 66 条常规盲测从 48.8% 提升至 100.0%、60 题高难度对抗压测达 75.0%；随后定位 1.5B 长文档三源综合容量瓶颈（26.7%）并控制变量升级至非思考模式 Qwen3-8B（4-bit QLoRA），将长三源综合推升至 93.3%、总对抗通过率突破至 96.7%（58/60，综合得分 0.9917，防引用注入与强干扰拒答均达 100%），最终通过 swift deploy 接入本地 Django 前端完全替代外部 DeepSeek API。",
+        metrics: ["常规盲测 48.8%→100%", "对抗压测 75.0%→96.7% (8B)", "长三源综合 26.7%→93.3%"],
+        analysis: {
+          toggleLabel: "查看模型迭代与归因分析过程（1.5B → Qwen3-8B 全量实测）",
+          steps: [
+            {
+              title: "阶段 1 · 基线诊断与常规盲测闭环（N=66）",
+              detail:
+                "Qwen2.5-1.5B Base 仅靠 Prompt 裸出纯 JSON 率仅 15.2%、引用忠实率 4.5%（0.4879）；通过上下文扩容（1536→3072）、中文全角引号与长文本难例扩充至 512 条，并结合密集标点惩罚 GRPO，实现 66 条分组隔离盲测集 100.0%（1.0000）满分对齐。",
+            },
+            {
+              title: "阶段 2 · 高难度对抗压测破除天花板（N=60）",
+              detail:
+                "针对常规盲测满分的“天花板效应”，按实体/文章零重叠构建 4 类 × 15 题对抗压测集（多源冲突纠偏、高词汇重叠诱饵拒答、2,400–3,600 字长三源综合、引号转义与引用注入陷阱）。1.5B SFT+GRPO v3 将对抗总通过率从 0% 提至 75.0%，其中防引用注入（93.3%）与强干扰拒答（93.3%）大幅反超优化版 DeepSeek API（0.0% / 66.7%）。",
+            },
+            {
+              title: "阶段 3 · 失败归因与参数容量瓶颈定位",
+              detail:
+                "逐例拆解 1.5B 剩余 15 条未满分样本，发现 11/15 集中于 long_tri_source_synthesis（长文档三源综合仅 26.7%，而 DeepSeek 达 100%），精准定位为小参数模型在 6 段跨源长文本同时对齐与长 JSON 闭合上的注意力容量上限；遵循奥卡姆剃刀原则停止盲目叠加训练轮数，转而执行控制变量扩参实验。",
+            },
+            {
+              title: "阶段 4 · 控制变量升级 Qwen3-8B 与前端本地化部署",
+              detail:
+                "保持训练集、5 维规则奖励与评估口径完全不变，仅关闭 Qwen3 思考模式（qwen3_nothinking / enable_thinking=false）执行 4-bit QLoRA SFT（23m31s，11.5 GiB，eval_loss=0.03225，token_acc=99.33%）与 30 步 GRPO（41m56s，19.85 GiB，奖励均值 0.8163→0.9231）。long_tri_source_synthesis 从 26.7% 跃升至 93.3%，对抗总全通过率达 96.7%（58/60，0.9917），N=66 盲测保持 100.0% 零回退，并经 swift deploy 与动态 /v1/models 探测直接接入 Django 前端替代外部 API。",
+            },
+          ],
+          table: {
+            headers: ["模型与阶段", "常规盲测(N=66)", "对抗全通过(N=60)", "长三源综合", "强干扰拒答", "防引用注入"],
+            rows: [
+              ["Base (Qwen2.5-1.5B)", "48.8% (0.4879)", "0.0% (0.0000)", "0.0%", "0.0%", "0.0%"],
+              ["DeepSeek API (优化版)", "100.0% (1.0000)", "66.7% (0.9167)", "100.0%", "66.7%", "0.0%"],
+              ["SFT+GRPO v3 (1.5B)", "100.0% (1.0000)", "75.0% (0.8275)", "26.7%", "93.3%", "93.3%"],
+              ["SFT v3 (Qwen3-8B, 非思考)", "100.0% (1.0000)", "96.7% (0.9917)", "93.3%", "100.0%", "100.0%"],
+              ["SFT+GRPO v3 (Qwen3-8B, 非思考)", "100.0% (1.0000)", "96.7% (0.9917)", "93.3%", "100.0%", "100.0%"],
+            ],
+          },
+        },
         tags: [
           "Python",
           "Django",
@@ -307,6 +342,7 @@ export const CONTENT = {
           "RRF / Reranker",
           "Pydantic Schema",
           "MS-SWIFT",
+          "Qwen3-8B (QLoRA)",
           "LoRA SFT",
           "GRPO",
         ],
@@ -468,8 +504,8 @@ export const CONTENT = {
       {
         name: "shipping-info-system",
         url: "https://github.com/w13579xw/shipping-info-system",
-        desc: "航运知识图谱与多路召回 RAG 问答系统：3,322 港口图谱 + BM25/BGE-M3 + MS-SWIFT LoRA SFT & GRPO 后训练闭环。",
-        tags: ["Django", "Graph-RAG", "BGE-M3", "MS-SWIFT", "GRPO"],
+        desc: "航运知识图谱与多路召回 RAG 问答系统：3,322 港口图谱 + BM25/BGE-M3 + MS-SWIFT QLoRA SFT & GRPO（Qwen3-8B 对抗压测 96.7%、常规盲测 100% 并接入前端）。",
+        tags: ["Django", "Graph-RAG", "BGE-M3", "Qwen3-8B", "MS-SWIFT", "GRPO"],
       },
       {
         name: "KaiWu",
@@ -824,8 +860,43 @@ export const CONTENT = {
         award: "Graduate Engineering Project · Open-Source & Benchmarked",
         repoUrl: "https://github.com/w13579xw/shipping-info-system",
         description:
-          "Built a lightweight Django multi-recall Graph-RAG system combining a 3,322-record port KG (100% hit at 5.79ms), 320 shipping news articles, and 69 Wikipedia maritime entries (1,500 chunks with BAAI/bge-m3 vectors), featuring parallel KG + BM25 + Vector retrieval, RRF fusion, BGE-Reranker (100% Recall@5), and Pydantic schema self-repair. On a single RTX 3090 via MS-SWIFT, fine-tuned Qwen2.5-1.5B with group-split LoRA SFT and deterministic rule-reward GRPO, lifting N=66 blind-test compliance from 48.8% to 100.0% and reaching 75.0% on an N=60 adversarial stress test (93.3% anti-injection, 93.3% hard distractor refusal).",
-        metrics: ["Blind Test 48.8%→100%", "Adversarial 0%→75.0%", "Anti-Trap 93.3% / Refusal 93.3%"],
+          "Built a lightweight Django multi-recall Graph-RAG system combining a 3,322-record port KG (100% hit at 5.79ms), 320 shipping news articles, and 69 Wikipedia maritime entries (1,500 chunks with BAAI/bge-m3 vectors), featuring parallel KG + BM25 + Vector retrieval, RRF fusion, BGE-Reranker (100% Recall@5), and Pydantic schema self-repair. On a single RTX 3090 via MS-SWIFT, iterated group-split SFT and 5-dimension deterministic GRPO: first lifting Qwen2.5-1.5B from 48.8% to 100.0% on N=66 blind tests and 75.0% on N=60 adversarial stress tests; then diagnosing the 1.5B capacity bottleneck in long tri-source synthesis (26.7%) and scaling to non-thinking Qwen3-8B (4-bit QLoRA), pushing long tri-source synthesis to 93.3% and overall adversarial pass rate to 96.7% (58/60, 0.9917 score; 100% anti-injection & refusal), served live via swift deploy into Django to replace external DeepSeek API.",
+        metrics: ["Blind Test 48.8%→100%", "Adversarial 75.0%→96.7% (8B)", "Long 3-Source 26.7%→93.3%"],
+        analysis: {
+          toggleLabel: "View Model Diagnosis & Iteration Analysis (1.5B → Qwen3-8B)",
+          steps: [
+            {
+              title: "Phase 1 · Baseline Diagnosis & Blind-Test Closure (N=66)",
+              detail:
+                "Qwen2.5-1.5B Base achieved only 15.2% pure JSON and 4.5% citation faithfulness (0.4879) under prompting alone. Expanding context budget (1536→3072), curating 512 samples with Chinese-punctuation/long-doc edge cases, and dense punctuation GRPO penalties lifted N=66 blind-test compliance to 100.0% (1.0000).",
+            },
+            {
+              title: "Phase 2 · Adversarial Stress Suite Beyond Ceiling (N=60)",
+              detail:
+                "Built an entity/article-isolated 4×15 stress suite covering multi-source conflicts, high-overlap distractor refusals, 2,400–3,600 char tri-source synthesis, and quote-escape/citation-injection traps. 1.5B SFT+GRPO v3 reached 75.0% overall, beating optimized DeepSeek API on anti-injection (93.3% vs 0.0%) and hard refusal (93.3% vs 66.7%).",
+            },
+            {
+              title: "Phase 3 · Error Attribution & Capacity Bottleneck Pinpointing",
+              detail:
+                "Sample-level failure analysis revealed 11 of the 15 remaining 1.5B failures clustered in long_tri_source_synthesis (26.7% vs DeepSeek 100%). Diagnosed as attention/capacity saturation when aligning 6 cross-source passages into strict JSON, triggering an Occam's-razor controlled scaling step instead of over-training epochs.",
+            },
+            {
+              title: "Phase 4 · Controlled Scaling to Qwen3-8B & Live Serving",
+              detail:
+                "Holding dataset, 5D rule rewards, and prompts constant, disabled Qwen3 thinking tokens (qwen3_nothinking) and ran 4-bit QLoRA SFT (23m31s, 11.5 GiB, eval_loss=0.03225, token_acc=99.33%) + 30-step GRPO (41m56s, 19.85 GiB, mean reward 0.8163→0.9231). Long tri-source synthesis jumped to 93.3%, overall adversarial pass rate hit 96.7% (58/60, 0.9917) with 100.0% on N=66, and swift deploy replaced DeepSeek API in live Django Q&A.",
+            },
+          ],
+          table: {
+            headers: ["Model / Stage", "Blind Test (N=66)", "Adversarial (N=60)", "Long 3-Source", "Hard Refusal", "Anti-Injection"],
+            rows: [
+              ["Base (Qwen2.5-1.5B)", "48.8% (0.4879)", "0.0% (0.0000)", "0.0%", "0.0%", "0.0%"],
+              ["DeepSeek API (Opt.)", "100.0% (1.0000)", "66.7% (0.9167)", "100.0%", "66.7%", "0.0%"],
+              ["SFT+GRPO v3 (1.5B)", "100.0% (1.0000)", "75.0% (0.8275)", "26.7%", "93.3%", "93.3%"],
+              ["SFT v3 (Qwen3-8B)", "100.0% (1.0000)", "96.7% (0.9917)", "93.3%", "100.0%", "100.0%"],
+              ["SFT+GRPO v3 (Qwen3-8B)", "100.0% (1.0000)", "96.7% (0.9917)", "93.3%", "100.0%", "100.0%"],
+            ],
+          },
+        },
         tags: [
           "Python",
           "Django",
@@ -834,6 +905,7 @@ export const CONTENT = {
           "RRF / Reranker",
           "Pydantic Schema",
           "MS-SWIFT",
+          "Qwen3-8B (QLoRA)",
           "LoRA SFT",
           "GRPO",
         ],
@@ -995,8 +1067,8 @@ export const CONTENT = {
       {
         name: "shipping-info-system",
         url: "https://github.com/w13579xw/shipping-info-system",
-        desc: "Maritime Graph-RAG & multi-recall Q&A system with 3,322 port KG, BM25/BGE-M3, and MS-SWIFT LoRA SFT + GRPO post-training.",
-        tags: ["Django", "Graph-RAG", "BGE-M3", "MS-SWIFT", "GRPO"],
+        desc: "Maritime Graph-RAG & multi-recall Q&A system with 3,322 port KG, BM25/BGE-M3, and Qwen3-8B QLoRA SFT + GRPO (96.7% adversarial / 100% blind test, live-deployed).",
+        tags: ["Django", "Graph-RAG", "BGE-M3", "Qwen3-8B", "MS-SWIFT", "GRPO"],
       },
       {
         name: "KaiWu",

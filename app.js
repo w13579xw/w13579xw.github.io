@@ -233,6 +233,36 @@ function renderProjects(t) {
         <div class="project-metrics">
           ${p.metrics.map((m) => `<span class="metric-chip">${m}</span>`).join("")}
         </div>
+        ${
+          p.analysis
+            ? `<details class="project-analysis">
+                <summary>${p.analysis.toggleLabel}</summary>
+                <div class="analysis-body">
+                  <ol class="analysis-steps">
+                    ${p.analysis.steps
+                      .map((s) => `<li><strong>${s.title}${state.lang === "zh" ? "：" : ": "}</strong>${s.detail}</li>`)
+                      .join("")}
+                  </ol>
+                  ${
+                    p.analysis.table
+                      ? `<div class="analysis-table-wrap">
+                          <table class="analysis-table">
+                            <thead>
+                              <tr>${p.analysis.table.headers.map((h) => `<th>${h}</th>`).join("")}</tr>
+                            </thead>
+                            <tbody>
+                              ${p.analysis.table.rows
+                                .map((row) => `<tr>${row.map((c) => `<td>${c}</td>`).join("")}</tr>`)
+                                .join("")}
+                            </tbody>
+                          </table>
+                        </div>`
+                      : ""
+                  }
+                </div>
+              </details>`
+            : ""
+        }
         <div class="project-footer">
           <div class="tag-row">
             ${p.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
