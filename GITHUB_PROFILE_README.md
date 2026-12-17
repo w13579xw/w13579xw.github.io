@@ -35,7 +35,7 @@
 | **Embodied AI** | [**Embodied AI Survey**](https://github.com/w13579xw/embodied-ai-survey) · 多模态感知与具身控制失效模式综述及仿真诊断 | 250 篇核验文献 + 8,192 配对仿真诊断，标称动作历史传播降低状态 MSE **25.4%**（`Python` `NumPy` `Matplotlib` `Delayed-Sensor Control`） |
 | **Embodied AI** | [**众擎 T800 / PM01**](https://github.com/w13579xw/pm01_minic) · 人形机器人高动态动作库与鲁棒 RL 控制 | 海选赛 **全球第 10 名**，540° 回旋踢与 150N 抗外力推力自恢复（`PyTorch` `PPO` `Isaac Gym/Sim` `Motion Retargeting`） |
 | **Embodied AI** | [**宇树四足机器人 RL (KaiWu)**](https://github.com/w13579xw/KaiWu) & 机械臂 VLA（Pi-0 / Diffusion Policy） | Isaac Gym 千级并行训练 + ROS2 Sim-to-Real 实机部署，获国赛三等奖（`ROS2` `PPO` `Pi-0` `Diffusion Policy` `Quantization`） |
-| **Graph-RAG** | [**融合知识图谱的航运信息多路召回问答与后训练系统**](https://github.com/w13579xw/shipping-info-system)（2026.06 – 2026.12 · 研究生项目） | 常规盲测 **48.8%→100%**，60 题对抗压测 **75.0%(1.5B)→96.7%(Qwen3-8B, 0.9917)**（长三源 **26.7%→93.3%**，防注入/强拒答 **100%**），Recall@5 **100%**（`Django` `Graph-RAG` `BGE-M3` `Reranker` `MS-SWIFT` `Qwen3-8B QLoRA` `GRPO`） |
+| **Graph-RAG** | [**融合知识图谱的航运信息多路召回问答与后训练系统**](https://github.com/w13579xw/shipping-info-system)（2026.06 – 2026.12） | 常规盲测 **48.8%→100%**，60 题对抗压测 **75.0%(1.5B)→96.7%(Qwen3-8B, 0.9917)**（长三源 **26.7%→93.3%**，防注入/强拒答 **100%**），Recall@5 **100%**（`Django` `Graph-RAG` `BGE-M3` `Reranker` `MS-SWIFT` `Qwen3-8B QLoRA` `GRPO`） |
 | **Vision Research** | 医疗输液管缺陷智能筛查系统（YOLOv10-TPH） | 真实集准确率 **98.83%**、缺陷召回率 **99.32%**，论文在投 *Measurement*（`PyTorch` `YOLOv10n` `TPH` `CutPaste` `Grad-CAM`） |
 | **Quant & Infra** | 上海弈倍私募 · 量化脚本向量化 & 核心 MySQL 调优 | Python 耗时 **-80%**，核心 SQL 查询 **-70%**（`Python` `NumPy` `Pandas` `MySQL Indexing` `Linux`） |
 

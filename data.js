@@ -293,8 +293,8 @@ export const CONTENT = {
         title: "融合知识图谱的航运信息多路召回问答与后训练系统（Graph-RAG）",
         period: "2026.06 – 2026.12",
         category: "agent",
-        role: "研究生阶段项目 · 多路召回架构 / 模型后训练（SFT + GRPO）",
-        award: "研究生阶段工程项目 · 开源代码与全量实测闭环",
+        role: "多路召回架构 / 模型后训练（SFT + GRPO）",
+        award: "开源代码与全量实测闭环",
         repoUrl: "https://github.com/w13579xw/shipping-info-system",
         description:
           "基于 Django 构建轻量化 Graph-RAG 系统：整合 3,322 条港口知识图谱（5.79ms 100% 命中）、320 篇航运新闻与 69 篇维基海事百科（1,500 切片，BAAI/bge-m3 向量库），实现图谱 + BM25 + 向量并行召回、RRF 融合与 BGE-Reranker 精排（Recall@5 达 100%），并配 Pydantic 校验自修复。在单卡 RTX 3090 上基于 MS-SWIFT 完成分组隔离 SFT 与 5 维规则奖励 GRPO 演进：先以 Qwen2.5-1.5B 将 66 条常规盲测从 48.8% 提升至 100.0%、60 题高难度对抗压测达 75.0%；随后定位 1.5B 长文档三源综合容量瓶颈（26.7%）并控制变量升级至非思考模式 Qwen3-8B（4-bit QLoRA），将长三源综合推升至 93.3%、总对抗通过率突破至 96.7%（58/60，综合得分 0.9917，防引用注入与强干扰拒答均达 100%），最终通过 swift deploy 接入本地 Django 前端完全替代外部 DeepSeek API。",
@@ -856,8 +856,8 @@ export const CONTENT = {
         title: "Knowledge-Graph Multi-Recall Maritime Q&A & Post-Training System (Graph-RAG)",
         period: "2026.06 – 2026.12",
         category: "agent",
-        role: "Graduate Project · Multi-Recall RAG & LLM Post-Training (SFT + GRPO)",
-        award: "Graduate Engineering Project · Open-Source & Benchmarked",
+        role: "Multi-Recall RAG & LLM Post-Training (SFT + GRPO)",
+        award: "Open-Source & Benchmarked",
         repoUrl: "https://github.com/w13579xw/shipping-info-system",
         description:
           "Built a lightweight Django multi-recall Graph-RAG system combining a 3,322-record port KG (100% hit at 5.79ms), 320 shipping news articles, and 69 Wikipedia maritime entries (1,500 chunks with BAAI/bge-m3 vectors), featuring parallel KG + BM25 + Vector retrieval, RRF fusion, BGE-Reranker (100% Recall@5), and Pydantic schema self-repair. On a single RTX 3090 via MS-SWIFT, iterated group-split SFT and 5-dimension deterministic GRPO: first lifting Qwen2.5-1.5B from 48.8% to 100.0% on N=66 blind tests and 75.0% on N=60 adversarial stress tests; then diagnosing the 1.5B capacity bottleneck in long tri-source synthesis (26.7%) and scaling to non-thinking Qwen3-8B (4-bit QLoRA), pushing long tri-source synthesis to 93.3% and overall adversarial pass rate to 96.7% (58/60, 0.9917 score; 100% anti-injection & refusal), served live via swift deploy into Django to replace external DeepSeek API.",
